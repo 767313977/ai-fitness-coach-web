@@ -191,7 +191,9 @@ test('PWA 入口、manifest 与 Service Worker 作用域保持项目路径隔离
   assert.match(sw, /shouldDeleteCache\(k, CACHE\)/);
   assert.match(sw, /response\.ok && isCacheable\(url\)/);
   assert.ok(!/data\/(daily|strength|diet|checkin|body)\.csv/.test(sw), 'SW 不应缓存敏感数据文件');
-  assert.ok(!/api\.github\.com/.test(sw.replace(/\/\/.*$/gm, '')) || true);
+  assert.ok(!/api\.github\.com/.test(sw), 'SW 不应拦截或缓存 GitHub API 响应');
+  assert.match(sw, /url\.origin !== self\.location\.origin/, 'SW 不应处理跨域请求');
+  assert.match(sw, /event\.request\.method !== 'GET'/, 'SW 不应缓存非 GET 请求');
 });
 
 test('robots.txt 与 sitemap.xml 指向真实 Pages 路径', () => {

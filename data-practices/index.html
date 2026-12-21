@@ -267,7 +267,7 @@
             <li><strong>PAT 权限</strong>：建议 Fine-grained PAT 仅授权单个私有仓库，包含 Contents 读写（Hevy CSV 上传需要）、Actions 读写与 Metadata 读；Web 版登录页与设置页会提示相关风险。</li>
             <li><strong>仓库 Secrets</strong>：Hevy API Key 与百炼 API Key 保存在 GitHub Actions Secrets，仅对应工作流可读取；页面与客户端不保存这些密钥。</li>
             <li><strong>公开镜像仓库</strong>：只包含官网页面、法律文本、Web 客户端静态资源、动作数据与插图，不包含用户健康数据、CSV、备份、日志、PAT、API Key 或签名密钥。同步前有敏感内容检查。</li>
-            <li><strong>GitHub Pages 限制</strong>：GitHub Pages 为静态托管，不支持自定义 HTTP 响应头（如 CSP、HSTS、X-Content-Type-Options、frame-ancestors）。本站页面使用 HTML meta 中的 CSP 作为静态缓解措施，但 meta 不等同于 HTTP 响应头，且其中 frame-ancestors 不会生效。</li>
+            <li><strong>GitHub Pages 限制</strong>：GitHub Pages 为静态托管，不支持自定义 HTTP 响应头（如 CSP、X-Content-Type-Options、frame-ancestors；平台会自动下发的基础头不在此列，也不由本项目配置）。本站页面使用 HTML meta 中的 CSP 作为静态缓解措施，但 meta 不等同于 HTTP 响应头，且其中 frame-ancestors 不会生效。</li>
           </ul>
         </section>
 
