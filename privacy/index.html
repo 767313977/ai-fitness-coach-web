@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050607" />
-  <title>隐私政策（草稿 v0.9-draft）· AI Fitness Coach</title>
+  <title>隐私政策（草稿 v1.0-draft）· AI Fitness Coach</title>
   <meta name="description" content="AI Fitness Coach 隐私政策公开预览草稿：说明信息类别、敏感个人信息、GitHub / Hevy / 小米运动健康 / 阿里云百炼相关数据流与用户权利。当前尚未生效。" />
   <link rel="canonical" href="https://767313977.github.io/ai-fitness-coach-web/privacy/" />
   <meta http-equiv="Content-Security-Policy"
@@ -35,13 +35,13 @@
     <div class="wrap">
       <div class="legal">
         <div class="draft-banner" role="status">
-          <strong>草稿 · 审核中 · 尚未生效（v0.9-draft）</strong>
+          <strong>草稿 · 审核中 · 尚未生效（v1.0-draft）</strong>
           <p>本页面为公开预览版草稿，更新于 2026-12-21。运营主体名称、联系地址、隐私联系邮箱、数据保留期限、未成年人政策及适用法律与争议解决条款尚待确认。在正式版本发布前，本页不构成正式生效的法律文件，也不应作为已完成的合规申请材料提交给第三方平台。</p>
         </div>
 
         <h1 class="page-title">AI Fitness Coach 隐私政策</h1>
         <p class="page-meta">
-          <span>版本：v0.9-draft</span>
+          <span>版本：v1.0-draft</span>
           <span>更新日期：2026-12-21</span>
           <span>生效日期：尚未生效（待主体确认后确定）</span>
         </p>
@@ -80,7 +80,7 @@
         <section id="s2" aria-labelledby="s2-h">
           <h2 id="s2-h">2. 生效日期、更新日期与版本</h2>
           <ul>
-            <li>版本号：v0.9-draft（公开预览草稿）。</li>
+            <li>版本号：v1.0-draft（公开预览草稿）。</li>
             <li>更新日期：2026-12-21。</li>
             <li>生效日期：尚未生效。正式生效日期将在运营主体与联系信息确认、法律审核完成后确定并公布。</li>
           </ul>
@@ -95,6 +95,7 @@
             <li><strong>官方网站</strong>（本站首页、隐私政策、用户服务协议、健康数据处理说明、联系页面）：纯静态介绍页面，不设置注册、登录、评论或表单，不收集访问者的健康数据，不加载统计、广告或会话录屏脚本。</li>
           </ul>
           <p>本政策不适用于 Hevy、小米运动健康、GitHub、阿里云百炼等第三方独立提供的产品或服务；这些第三方的数据处理适用其各自的条款与隐私政策。</p>
+            <p><strong>状态标识口径：</strong>Hevy API（GitHub Actions）为“已实现、按配置与 Secret 启用”，不等于已连接或已成功同步；Health Connect 仅本地诊断读取；小米运动健康为申请/开发中、未接入；DashScope 为可选、默认关闭，须授权且满足 workflow 条件后执行。</p>
         </section>
 
         <section id="s4" aria-labelledby="s4-h">
@@ -145,7 +146,7 @@
           <ul>
             <li><strong>特定目的与必要性</strong>：仅用于训练计划与记录、身体与饮食趋势、恢复与负荷分析、周复盘和可选 AI 辅助；不用于广告、营销、信用评估、保险核保或自动化决策拒绝服务。</li>
             <li><strong>保护措施</strong>：仓库必须为私有（App / Web 与工作流均校验仓库私有状态）；传输使用 HTTPS；App 本地敏感凭据与加密缓存使用系统安全存储；Web 默认仅在会话内保存 PAT 与缓存。</li>
-            <li><strong>单独同意与系统授权</strong>：Health Connect 数据读取由 Android 系统权限弹窗单独授权；Hevy API 与百炼 AI 均需你主动配置凭据并触发。需要如实说明的是：当前版本尚未在 App 内实现独立于系统权限弹窗的敏感个人信息单独同意流程，这是正式发布前需要补齐或由法律顾问确认的事项；本政策保持草稿状态与此直接相关。</li>
+            <li><strong>单独同意与系统授权（R1.1 隐私整改）</strong>：Health Connect 系统权限仅授权本地诊断读取，不自动授权上传或 AI 外发；Hevy API 需仓库 Secret 与配置，R3.0 测试版 App 本地 Hevy 凭据由本人在手机输入并经 AndroidKeyStore 加密保存；阿里云百炼周复盘已拆分为 <strong>A. 一般训练数据用于 AI 周复盘</strong>与 <strong>B. 敏感身体/健康信息用于 AI 周复盘（单独同意）</strong>，默认均关闭、彼此独立，B 必须依赖 A，撤回 A 同时作废 B，重开 A 不恢复 B；<strong>C. 餐食图片 AI 识别</strong>默认关闭，每次发送前展示预览并逐次确认，取消/退出不会上传或自动重发。授权记录仅含布尔状态、策略版本、修订号与时间戳，保存在私有仓库 <code>privacy/ai_consent.json</code>；断网撤回会显示“远端待确认”且不宣称已生效。正式发布前仍需运营主体确认与法律审核，本政策保持草稿。</li>
             <li><strong>拒绝的后果</strong>：你可以不授权 Health Connect、不配置 Hevy 或百炼 Key；这不会影响你手动记录课表、饮食与身体指标，但对应的自动读取、同步或 AI 辅助功能将不可用。</li>
           </ul>
         </section>
@@ -168,7 +169,7 @@
                   <th scope="row">训练、饮食、打卡、身体指标</th>
                   <td>记录、汇总、趋势与规则化训练建议；由 App / Web 提交，GitHub Actions 脚本写入 CSV / JSON / Markdown</td>
                   <td>你的 GitHub 私有仓库；App 加密本地缓存；Web 浏览器会话或本地缓存</td>
-                  <td>不向公众公开；GitHub 作为托管与工作流处理方；AI 周复盘启用时按白名单字段发送给阿里云百炼（含身体基线 / 目标文档文本）</td>
+                  <td>不向公众公开；GitHub 作为托管与工作流处理方；仅 A 授权时向阿里云百炼发送训练数值白名单，A+B 时追加结构化恢复字段；不发送 profile/目标 Markdown 原文、诊断/病史原文、课表原文、复盘自由文本或 AGENTS 全文</td>
                 </tr>
                 <tr>
                   <th scope="row">Hevy 训练与体测数据</th>
@@ -184,20 +185,20 @@
                 </tr>
                 <tr>
                   <th scope="row">饮食截图</th>
-                  <td>可选识图抄录（需你配置百炼 Key 并启用 AI）</td>
-                  <td>图片由你选择；压缩后发送至阿里云百炼接口；不默认上传仓库</td>
-                  <td>仅在启用时发送给阿里云百炼</td>
+                  <td>可选识图抄录（需 C 授权、配置百炼 Key、AI 模式启用，且每次发送前预览并明确确认）</td>
+                  <td>图片由你选择；压缩后发送至阿里云百炼接口；不默认上传仓库；取消/退出不重发</td>
+                  <td>仅在 C 授权且本次确认后发送给阿里云百炼</td>
                 </tr>
                 <tr>
                   <th scope="row">AI 周复盘中使用的周数据</th>
-                  <td>由 GitHub Actions 发送最小字段给阿里云百炼，生成复盘草稿与课表提案</td>
-                  <td>生成结果提交到你的私有仓库；请求由 Actions 发起</td>
-                  <td>仅在仓库启用 AI 模式并配置密钥时发送给阿里云百炼</td>
+                  <td>由 GitHub Actions 在 A 授权（B 为单独同意）下发送最小白名单字段给阿里云百炼，生成复盘草稿与可选课表提案；未授权时保留规则版复盘</td>
+                  <td>生成结果提交到你的私有仓库；请求由 Actions 发起；授权文件只含布尔/版本/时间戳</td>
+                  <td>仅在 A 授权有效且仓库启用 AI 模式并配置密钥时发送给阿里云百炼；workflow 与脚本双层 fail closed</td>
                 </tr>
                 <tr>
                   <th scope="row">GitHub PAT、Hevy API Key、百炼 API Key</th>
                   <td>身份认证与接口调用；不写入日志、不进入公开站点</td>
-                  <td>PAT 与百炼 Key：App 系统安全存储 / Web 浏览器存储；Hevy Key：GitHub Actions Secrets</td>
+                  <td>PAT 与百炼 Key：App 系统安全存储 / Web 浏览器存储；Hevy Key：GitHub Actions Secrets（远端 Actions 路径）或 R3.0 测试版 App AndroidKeyStore 本地加密（手机本地独立路径，仅测试包）</td>
                   <td>分别仅发送给对应的 GitHub、阿里云百炼、Hevy 接口</td>
                 </tr>
               </tbody>
@@ -222,11 +223,16 @@
         <section id="s9" aria-labelledby="s9-h">
           <h2 id="s9-h">9. Hevy 数据连接</h2>
           <ul>
-            <li><strong>官方 API 同步（已实现并启用）</strong>：由 GitHub Actions 工作流使用仓库 Secret 中的 Hevy API Key 调用 Hevy 官方 API，拉取训练与（如启用）体测数据并写入你的私有仓库。Key 不保存在 App 或 Web 前端，不经过本项目服务器。</li>
-            <li><strong>CSV 导入（已实现）</strong>：在 CSV 模式下，你可以从 Hevy 导出 CSV 并分享给 App，或通过 Web 版上传到私有仓库的临时目录，由 Actions 解析后写入力量数据并删除临时文件。当仓库配置为 API 模式时，CSV 导入入口会自动停用，避免重复写入。</li>
+            <li><strong>Hevy 两条独立路径（状态分别披露）</strong>：
+              <ul>
+                <li><strong>GitHub Actions 路径（已实现，按仓库 <code>hevy_mode=api</code> 与 Secret <code>HEVY_API_KEY</code> 启用）</strong>：由 GitHub Actions 工作流使用仓库 Secret 调用 Hevy 官方 API，拉取训练与（如启用）体测数据并写入私有仓库；Key 不进入 App/Web 前端。Workflow 已启用 ≠ 已成功连接或已成功同步，连接/最后成功/暂停/失败状态需以仓库同步状态与运行记录为准。Web 端不收集或保存 Hevy API Key。</li>
+                <li><strong>R3.0 测试版 Android 本地加密路径（仅 hevypilot 测试包）</strong>：用户本人在不可调试测试包内输入 Hevy Pro API Key，按连接使用 AndroidKeyStore 独立密钥与 AES-256-GCM 加密，仅保存在本机应用私有 noBackup 目录；与 Actions Secrets 相互独立，不复制密钥、不互相推定成功。断开/清除本机来源只影响本地凭据与该连接记录，不承诺远端 Actions 停止；Actions 侧删除 Secret/停用工作流也不清除手机本地密文。连接、上次成功、暂停、撤销与删除范围在 App 与仓库中分别展示。</li>
+              </ul>
+            </li>
+            <li><strong>CSV 导入（已实现）</strong>：CSV 模式下可从 Hevy 导出 CSV 并分享给 App，或通过 Web 版上传到私有仓库临时目录，由 Actions 解析后写入并删除临时文件。CSV/API 互斥按各端事实披露：GitHub Actions 按仓库 <code>hevy_mode</code> 切换；手机测试版按 App 入口独立处理，不把任一渠道成功推定为另一渠道成功。</li>
             <li><strong>Webhook（未实现）</strong>：当前版本不接收 Hevy 推送事件。</li>
             <li><strong>数据范围</strong>：动作、组数、重量、次数、RPE、训练时间、workout 标识、以及可选的腰围 / 体脂数据。</li>
-            <li><strong>撤销方式</strong>：在 Hevy 账号中撤销 API Key、删除仓库 Secret、将仓库配置切换为 CSV 或停用同步工作流，并可删除仓库中的同步状态与相关数据文件。</li>
+            <li><strong>撤销/删除范围</strong>：Actions 路径在 Hevy 账号撤销 API Key、删除仓库 Secret、切换 CSV 或停用工作流，并删除仓库同步状态/数据；测试版 App 路径在 App 内断开连接/清除该来源或卸载测试包（清除本机密文与别名）。两条路径互不承诺自动同步删除。</li>
             <li>Hevy 独立处理其账号与数据，适用 Hevy 自身的服务条款与隐私政策（见 <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer">hevyapp.com</a>）。</li>
           </ul>
         </section>
@@ -246,9 +252,10 @@
           <h2 id="s11-h">11. AI 与模型服务（阿里云百炼）</h2>
           <ul>
             <li><strong>供应商</strong>：阿里云百炼（DashScope）OpenAI 兼容接口，域名为 <code>dashscope.aliyuncs.com</code>。默认模型：识图使用 <code>qwen3-vl-plus</code>，文本周复盘使用 <code>qwen-plus-latest</code>（可由构建参数或环境变量覆盖）。</li>
-            <li><strong>App 饮食识图（可选）</strong>：仅当你启用 AI 模式并在设置页填写自己的百炼 API Key 时，App 才会把你主动选择的餐食汇总截图压缩（长边不超过 1600 像素）并发送给百炼接口，用于抄录热量、蛋白、碳水、脂肪、体重等数字。结果仅预填表单，需你确认后提交；Key 保存在系统安全存储中，清空 Key 即关闭 App 内 AI 请求。</li>
-            <li><strong>每周复盘 AI 分析（可选）</strong>：当仓库配置启用 AI 模式且配置了百炼 Secret 时，周复盘工作流会发送实现分析所需的字段：周目标、器械与排除动作、膝痛基准、周起始与时区、课表、汇总指标、近 14 天打卡的日期与膝痛 / 精力 / 睡眠评分、复盘前四节与课表执行对比，以及 <code>profile/</code> 下的身体基线与目标文档。身体基线文档会剔除性别 / 出生年、身高、当前体重、体脂所在行，但仍包含伤病史与医疗史、动作限制、静息与睡眠基线等文本内容。按代码白名单，不发送 <code>config.json</code> 中的姓名、身高、年龄、医疗史字段，也不发送体成分明细、周期基线与打卡备注文本。</li>
-            <li><strong>用途与退出</strong>：仅用于识图抄录和周复盘 / 课表提案草稿生成，AI 生成内容会标注“AI 生成，待确认”，且提案需通过校验并由你采纳。你可以清空百炼 Key、关闭 AI 模式、删除 Secret 或停用相关工作流以停止请求。</li>
+            <li><strong>授权拆分与默认状态（R1.1）</strong>：AI 外发默认全部关闭，App 设置页提供三个彼此独立的授权与撤回入口：<strong>A. 一般训练数据用于 AI 周复盘</strong>（默认关闭）；<strong>B. 敏感身体/健康信息用于 AI 周复盘（单独同意，默认关闭，必须依赖 A；撤回 A 同时作废 B，重开 A 不恢复 B）</strong>；<strong>C. 餐食图片 AI 识别</strong>（默认关闭，每次发送前展示预览并逐次确认）。Web 端不收集百炼 Key、不提供授权管理，也不会静默启用 AI；AI 授权需在 Android App 内完成。授权文件 <code>privacy/ai_consent.json</code> 仅保存布尔状态、策略版本、修订号与 UTC 时间戳，按用户、仓库、用途、版本与单调修订绑定；版本未知/畸形/缺失/已撤回均 fail closed。断网撤回时界面显示“远端待确认”，不宣称已生效；远端无法可靠校验时禁用 AI 外发，规则版周复盘继续可用。</li>
+            <li><strong>App 饮食识图（C，可选，逐次确认）</strong>：仅在 C 授权开启、仓库 AI 模式启用、设置页填写本人百炼 API Key 且你在本次弹窗预览并点击“确认发送”后，App 才把所选餐食截图压缩（长边不超过 1600 像素）并发送给百炼接口，用于抄录热量、蛋白、碳水、脂肪、体重等数字。结果仅预填表单，需你确认后提交；取消、退出或进程恢复不会上传或自动重发。Key 保存在系统安全存储中，清空 Key 只关闭 App 内识图，不等于撤回远端周复盘授权。开启 A/B 不会自动允许图片上传。</li>
+            <li><strong>每周复盘 AI 分析（A / B，可选）</strong>：周复盘 AI 由 GitHub Actions 工作流与脚本双层门禁执行：仅在 A 授权有效（且后续重试前重新校验）时才可能调用百炼；缺少/撤回 A、版本过期、文件畸形或断网未确认均跳过 DashScope，保留规则版复盘。<strong>A-only</strong> 只发送固定动作编码、组数、次数、重量、训练日期、有限周汇总与训练执行情况等训练数值白名单，不发送 profile/目标 Markdown 原文、诊断/病史原文、课表原文（标题/备注/动作自定义名/提示）、复盘自由文本、近 14 天打卡或 AGENTS 全文。<strong>A+B</strong> 仅追加显式结构化恢复字段白名单（膝痛基线、近 14 天打卡数值、睡眠/静息基线数值、动作限制列表、体重/目标等），不发送整份 profile Markdown 或诊断/病史原文；B 撤回后下一次运行立即不再发送敏感字段。字段白名单与测试见 <a href="../data-practices/">健康数据处理说明</a>。</li>
+            <li><strong>用途与退出</strong>：仅用于识图抄录与周复盘/课表提案草稿生成，AI 生成内容会标注“AI 生成，待确认”，提案需通过校验并由你采纳。撤回方式：在 App 设置页关闭对应 A/B/C 开关（需联网确认远端同步，断网会显示待确认）；或在私有仓库修改/删除 <code>privacy/ai_consent.json</code>、删除 <code>DASHSCOPE_API_KEY</code> Secret、关闭 <code>ai_mode</code> / 停用 weekly 工作流；清空本机 Key 只停止 App 识图。授权文件可能被私有仓库 Git 历史保留（仅布尔/版本/时间戳，不含健康数据或密钥），彻底清理需按平台方式处理历史与备份。</li>
             <li><strong>保留与训练用途</strong>：阿里云百炼对请求内容的保留期限、是否用于模型改进或训练等，以其服务条款与隐私政策为准；本项目代码未对此作出保证，也未在代码中实现关于模型训练用途的额外承诺。正式发布前需结合阿里云最新条款进一步核实并在本页补充说明。</li>
             <li>阿里云百炼产品主页：<a href="https://www.aliyun.com/product/bailian" target="_blank" rel="noopener noreferrer">aliyun.com/product/bailian</a>（隐私与数据处理条款以阿里云官方公布为准）。</li>
           </ul>
@@ -440,7 +447,7 @@
           <a href="../app.html">Web 版客户端</a>
         </nav>
       </div>
-      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v0.9-draft），尚未生效。</p>
+      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v1.0-draft），尚未生效。</p>
     </div>
   </footer>
 </body>

@@ -170,15 +170,20 @@
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">官方 API 同步</th>
-                  <td><span class="status ok">已实现并启用</span></td>
-                  <td>仓库 Actions 工作流每天定时或由 App / Web 手动触发，使用仓库 Secret 中的 Hevy API Key 调用 Hevy 官方 API；首次全量、之后按事件增量，写入力量数据与同步状态。Key 不进入 App / Web 前端，也不经过本项目服务器。</td>
+                  <th scope="row">官方 API 同步（GitHub Actions 路径）</th>
+                  <td><span class="status ok">已实现（按配置/Secret 启用）</span></td>
+                  <td>仓库 Actions 工作流每天定时或由 App / Web 手动触发，使用仓库 Secret 中的 Hevy API Key 调用 Hevy 官方 API；首次全量、之后按事件增量，写入力量数据与同步状态。Key 不进入 App / Web 前端，也不经过本项目服务器。“已启用/已实现”不等于已连接或已成功同步。</td>
                 </tr>
                 <tr>
                   <th scope="row">CSV 导入</th>
                   <td><span class="status ok">已实现</span></td>
                   <td>CSV 模式下可分享 CSV 给 App，或在 Web 版上传到私有仓库临时目录，由 Actions 解析后写入并删除临时文件。当前项目配置为 API 模式时，CSV 入口自动停用。</td>
                 </tr>
+                <tr>
+                  <th scope="row">R3.0 测试版 Android 本地加密凭据</th>
+                  <td><span class="status warn">仅测试包（hevypilot），独立于 Actions</span></td>
+                  <td>用户在不可调试测试包内本人输入 Hevy Pro API Key；App 使用 AndroidKeyStore 每连接独立密钥 + AES-256-GCM 加密，仅存本机 noBackup 目录，不复制到 Actions。断开/清除本机来源只清除本地密文与该连接记录，不承诺远端 Actions 停止；两次路径的成功、暂停、撤销与删除范围分别显示。</td>
+                  </tr>
                 <tr>
                   <th scope="row">Webhook 推送</th>
                   <td><span class="status off">未实现</span></td>
@@ -229,7 +234,8 @@
 
         <section id="d6" aria-labelledby="d6-h">
           <h2 id="d6-h">6. AI 服务与发送字段</h2>
-          <p>AI 功能由你主动启用，调用阿里云百炼（DashScope）OpenAI 兼容接口，域名为 <code>dashscope.aliyuncs.com</code>。未配置密钥或关闭 AI 模式时不会发出请求。</p>
+          <p>AI 功能调用阿里云百炼（DashScope）OpenAI 兼容接口，域名为 <code>dashscope.aliyuncs.com</code>。<strong>AI 外发默认全部关闭</strong>：需在 Android App 设置页独立开启 A（一般训练数据周复盘）/ B（敏感身体或健康信息周复盘，单独同意、必须依赖 A、撤回 A 同时作废 B 且重开 A 不恢复 B）/ C（餐食图片识别，每次发送前预览并逐次确认），并满足仓库 AI 模式与密钥条件。授权记录保存在私有仓库 <code>privacy/ai_consent.json</code>，仅含布尔状态、策略版本、修订号与 UTC 时间戳；workflow 与脚本双层 fail closed，版本未知/畸形/撤回/断网未确认均不发送，保留规则版周复盘。断网撤回显示“远端待确认”，不宣称已生效。Web 端不收集百炼 Key、不提供授权管理，不会静默启用 AI；需在 Android App 内完成授权。</p>
+          <p><strong>A-only 最小白名单：</strong>固定动作编码、组数、次数、重量、训练日期、有限周汇总与训练执行数值；不发送 profile/目标 Markdown 原文、诊断/病史原文、课表原文（标题/备注/动作自定义名/提示）、复盘自由文本、近 14 天打卡或 AGENTS 全文。<strong>A+B：</strong>仅追加结构化恢复字段白名单（膝痛基线、近 14 天打卡数值、睡眠/静息基线数值、动作限制列表、体重/目标等），仍不发送 Markdown 原文或诊断/病史原文。B 撤回后下一次 workflow 立即不再发送敏感字段。</p>
           <div class="table-wrap">
             <table>
               <caption>两类 AI 请求的实际传输内容</caption>
@@ -244,13 +250,13 @@
               <tbody>
                 <tr>
                   <th scope="row">饮食截图识图</th>
-                  <td>App 直连；需在设置页填写百炼 API Key，且仓库 AI 模式启用；由你主动选图或分享图片触发</td>
+                  <td>App 直连；需 C 授权开启、设置页填写百炼 API Key、仓库 AI 模式启用，且每次发送前预览并点击确认；取消/退出不重发</td>
                   <td>压缩后的截图（长边不超过 1600 像素的 PNG）与固定抄录提示词；不附带姓名、账号或仓库信息</td>
                   <td><code>qwen3-vl-plus</code></td>
                 </tr>
                 <tr>
                   <th scope="row">周复盘 AI 分析</th>
-                  <td>GitHub Actions 工作流触发；需仓库 AI 模式启用并配置百炼 Secret</td>
+                  <td>GitHub Actions 工作流触发；需 A 授权有效（B 为单独同意）且重试前重新校验；仓库 AI 模式启用并配置 Secret；未授权/撤回/版本未知即跳过，保留规则版复盘</td>
                   <td>周目标、器械与排除动作、膝痛基准、周起始与时区、课表、汇总指标、近 14 天打卡的日期与膝痛 / 精力 / 睡眠评分、复盘前四节与课表执行对比、规则文档全文，以及 <code>profile/</code> 下的身体基线与目标文档（剔除性别 / 出生年、身高、当前体重、体脂所在行，但仍含伤病史与医疗史、动作限制、静息与睡眠基线等文本）。按代码白名单，不发送 <code>config.json</code> 中的姓名、身高、年龄、医疗史字段，也不发送体成分明细、周期基线与打卡备注文本。</td>
                   <td><code>qwen-plus-latest</code></td>
                 </tr>
@@ -295,7 +301,8 @@
         <section id="d10" aria-labelledby="d10-h">
           <h2 id="d10-h">10. 如何停止处理或删除数据</h2>
           <ul>
-            <li>在 App 设置页清空百炼 Key、退出登录或清除缓存；在 Web 设置页退出登录、清理缓存与本地状态，或在浏览器中清除本站站点数据。</li>
+            <li>在 App 设置页的“AI 数据使用与授权”区域分别撤回 A / B / C 授权（需联网确认远端写入；断网会显示远端待确认且不宣称生效）；清空百炼 Key 仅关闭 App 识图，不等同于撤回远端周复盘授权。也可在私有仓库修改/删除 <code>privacy/ai_consent.json</code>、删除 <code>DASHSCOPE_API_KEY</code> Secret、关闭 <code>ai_mode</code> 或停用 weekly 工作流。Git 历史可能保留旧授权文件版本（仅布尔/版本/时间戳）。</li>
+            <li>Hevy 撤销按路径分别处理：Actions 路径在 Hevy 账号撤销 API Key、删除仓库 Secret、切换 CSV 或停用工作流；测试版 App 路径断开连接/清除该来源；两条路径不互相承诺自动停止。在 App 设置页清空百炼 Key、退出登录或清除缓存；在 Web 设置页退出登录、清理缓存与本地状态，或在浏览器中清除本站站点数据。</li>
             <li>在 GitHub 仓库设置中撤销或轮换 PAT，删除 Actions Secrets（Hevy / 百炼），停用相关 Actions 工作流。</li>
             <li>在 Android 系统设置中撤销 Health Connect 权限或通知权限。</li>
             <li>删除私有仓库中的相关数据文件；如需彻底清除历史版本，需重写 Git 历史或删除整个仓库，并理解第三方备份与日志的保留限制。</li>
@@ -322,7 +329,7 @@
           <a href="../app.html">Web 版客户端</a>
         </nav>
       </div>
-      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v0.9-draft），尚未生效。</p>
+      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v1.0-draft），尚未生效。</p>
     </div>
   </footer>
 </body>

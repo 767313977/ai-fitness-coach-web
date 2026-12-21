@@ -95,8 +95,8 @@
             <tbody>
               <tr>
                 <th scope="row">Hevy 官方 API 同步</th>
-                <td><span class="status ok">已实现并启用</span></td>
-                <td>通过你的 GitHub 私有仓库 Actions 每日定时或手动触发同步；API Key 只保存在仓库 Actions Secrets，不经过网页中转。</td>
+                <td><span class="status ok">已实现（按配置/Secret 启用）</span></td>
+                <td>通过 GitHub 私有仓库 Actions 每日定时或手动触发同步；API Key 只保存在仓库 Actions Secrets，不经过网页中转。启用不等于已连接或已成功同步；R3.0 测试版 App 另有独立本地加密路径。</td>
               </tr>
               <tr>
                 <th scope="row">Hevy CSV 导入</th>
@@ -130,8 +130,8 @@
               </tr>
               <tr>
                 <th scope="row">AI 识图与周复盘分析</th>
-                <td><span class="status ok">已实现（可选）</span></td>
-                <td>调用阿里云百炼（DashScope）。App 识图需要用户自备并填写 API Key；周复盘由仓库 Actions 调用。未配置 Key 或关闭 AI 模式时不发出请求。</td>
+                <td><span class="status ok">已实现（可选，默认关闭）</span></td>
+                <td>调用阿里云百炼（DashScope）。需先在 Android App 设置页单独授权：A 一般训练数据周复盘（默认关闭）、B 敏感健康信息（单独同意，依赖 A）、C 餐食图片识别（每次发送前预览确认）；撤回报警与断网待确认见隐私政策。周复盘由仓库 Actions 双层门禁调用，未授权/撤回/版本未知时保留规则版复盘。Web 端不收集百炼 Key、不提供授权管理，也不会静默启用 AI。</td>
               </tr>
             </tbody>
           </table>
@@ -176,12 +176,12 @@
         </div>
         <div class="grid grid-2">
           <article class="card">
-            <h3><a href="privacy/">隐私政策（草稿 v0.9-draft）</a></h3>
+            <h3><a href="privacy/">隐私政策（草稿 v1.0-draft）</a></h3>
             <p>说明处理的信息类别、敏感个人信息专项说明、GitHub / Hevy / 小米运动健康 / 阿里云百炼相关数据流，以及用户权利与权限管理。</p>
             <p class="meta">审核中 · 尚未生效</p>
           </article>
           <article class="card">
-            <h3><a href="terms/">用户服务协议（草稿 v0.9-draft）</a></h3>
+            <h3><a href="terms/">用户服务协议（草稿 v1.0-draft）</a></h3>
             <p>说明服务内容与边界、训练与饮食风险提示、AI 建议性质、第三方依赖、责任限制与协议变更。</p>
             <p class="meta">审核中 · 尚未生效</p>
           </article>
@@ -223,7 +223,7 @@
           <a href="app.html">Web 版客户端</a>
         </nav>
       </div>
-      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v0.9-draft），尚未生效。</p>
+      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v1.0-draft），尚未生效。</p>
     </div>
   </footer>
 </body>

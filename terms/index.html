@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050607" />
-  <title>用户服务协议（草稿 v0.9-draft）· AI Fitness Coach</title>
+  <title>用户服务协议（草稿 v1.0-draft）· AI Fitness Coach</title>
   <meta name="description" content="AI Fitness Coach 用户服务协议公开预览草稿：服务内容与边界、训练风险提示、AI 建议性质、第三方依赖、责任限制与协议变更。当前尚未生效。" />
   <link rel="canonical" href="https://767313977.github.io/ai-fitness-coach-web/terms/" />
   <meta http-equiv="Content-Security-Policy"
@@ -35,13 +35,13 @@
     <div class="wrap">
       <div class="legal">
         <div class="draft-banner" role="status">
-          <strong>草稿 · 审核中 · 尚未生效（v0.9-draft）</strong>
+          <strong>草稿 · 审核中 · 尚未生效（v1.0-draft）</strong>
           <p>本页面为公开预览版草稿，更新于 2026-12-21。协议主体、联系方式、适用法律与争议解决条款尚待确认。在正式版本发布前，本页不构成正式生效的法律文件，也不应作为已完成的合规申请材料提交给第三方平台。</p>
         </div>
 
         <h1 class="page-title">AI Fitness Coach 用户服务协议</h1>
         <p class="page-meta">
-          <span>版本：v0.9-draft</span>
+          <span>版本：v1.0-draft</span>
           <span>更新日期：2026-12-21</span>
           <span>生效日期：尚未生效（待主体确认后确定）</span>
         </p>
@@ -83,7 +83,7 @@
             <li>身体指标记录与趋势展示，包括体重、腰围、体脂率、骨骼肌等；</li>
             <li>饮食记录（热量、蛋白质、碳水化合物、脂肪）与可选截图识图辅助；</li>
             <li>每日打卡（膝痛、精力、睡眠感受）与恢复辅助参考；</li>
-            <li>Hevy 数据连接：官方 API 同步（已实现并启用）或 CSV 导入（已实现，两种模式互斥）；Webhook 未实现；</li>
+            <li>Hevy 数据连接：两条独立路径分别披露——GitHub Actions 官方 API 同步（已实现，按仓库配置与 Secret 启用，不等于已连接/已成功同步）与 CSV 导入（已实现，按各端事实互斥）；R3.0 测试版 Android 本地加密凭据独立于 Actions Secrets；Webhook 未实现；</li>
             <li>小米运动健康：官方数据服务当前为申请 / 开发中，尚未接入；支持手动导出 CSV 后由桌面脚本导入；Android Health Connect 只读诊断页已实现，但不写入数据文件、不参与自动同步；</li>
             <li>周复盘、28 天周期报告与可选的 AI 周复盘草稿 / 课表提案（阿里云百炼）；</li>
             <li>数据导出（App 可导出 CSV，Web 设置页可导出 JSON）、本地提醒与桌面小组件。</li>
@@ -137,7 +137,17 @@
             <li>AI 生成的识图结果、周复盘段落、周期分析与课表提案仅供健身管理参考，<strong>不是医疗诊断、治疗、康复处方或紧急建议</strong>。</li>
             <li>AI 输出可能存在错误、遗漏或不适配你的情况；页面和文档中的 AI 内容会标注“AI 生成，待确认”，课表提案须通过校验并由你主动采纳。</li>
             <li>你需自行判断并承担采纳 AI 建议的后果；如涉及伤病、疼痛、用药或特殊健康状况，请优先咨询医生或合格专业人士。</li>
-            <li>AI 功能依赖第三方模型服务，可能因额度、网络、供应商策略调整而不可用或结果变化；关闭 AI 模式或未配置密钥时不影响手动记录功能。</li>
+            <li>AI 功能依赖第三方模型服务，可能因额度、网络、供应商策略调整而不可用或结果变化；AI 外发默认关闭，需按 App 内 A（一般训练数据）/ B（敏感身体或健康信息，单独同意，必须依赖 A）/ C（餐食图片，每次发送前预览确认）独立授权；未授权或撤回后规则版周复盘、手动记录、CSV 与 Hevy 同步不受影响。撤回 A 同时作废 B，重开 A 不恢复 B；断网撤回在远端确认前会显示“待确认”，不宣称已生效。Web 端不提供授权管理，也不得静默启用 AI。</li>
+          </ul>
+        </section>
+
+        <section id="t7a" aria-labelledby="t7a-h">
+          <h2 id="t7a-h">7A. 授权、撤回与 Hevy 双路径边界</h2>
+          <ul>
+            <li>AI 授权分为 A / B / C 三项独立开关，默认全部关闭；B 为单独同意且依赖 A；撤回方式与后果见<a href="../privacy/#s11">隐私政策第 11 节</a>。撤回后下一次请求/重试/workflow 立即停止对应外发；断网时显示远端待确认，不视为已生效。</li>
+            <li>Hevy GitHub Actions Secrets 与 R3.0 测试版 App 本地 AndroidKeyStore 加密凭据是两条独立路径：App 断开或清除本地来源不承诺停止远端 Actions；删除/停用远端 Secret 或工作流不清除手机本地密文；任一渠道成功不推定另一渠道成功。</li>
+            <li>Health Connect 系统授权仅用于本地诊断读取，不自动授权云端外发；小米运动健康官方数据服务目前申请/开发中、未接入，手动导出 CSV 导入单独说明。</li>
+            <li>本协议为草稿，运营主体、适用法律等缺失信息待确认；本协议不排除或限制依法不能排除的责任。</li>
           </ul>
         </section>
 
@@ -238,7 +248,7 @@
           <a href="../app.html">Web 版客户端</a>
         </nav>
       </div>
-      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v0.9-draft），尚未生效。</p>
+      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v1.0-draft），尚未生效。</p>
     </div>
   </footer>
 </body>

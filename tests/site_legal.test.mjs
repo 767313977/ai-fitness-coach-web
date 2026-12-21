@@ -111,8 +111,8 @@ test('公开页面不含占位符、TODO 或未经证实的承诺', () => {
   for (const html of [privacy, terms, homepage]) {
     for (const word of LEGAL_KEYWORDS_IN_DRAFT) assert.ok(html.includes(word), `缺少草稿状态提示：${word}`);
   }
-  assert.match(privacy, /v0\.9-draft/);
-  assert.match(terms, /v0\.9-draft/);
+  assert.match(privacy, /v1\.0-draft/);
+  assert.match(terms, /v1\.0-draft/);
   assert.ok(!contact.includes('mailto:'), '未确认真实邮箱前，联系页不应出现 mailto 链接');
   assert.ok(!/tel:/i.test(contact), '未确认真实电话前，联系页不应出现 tel 链接');
   assert.ok(contact.includes('尚未启用') || contact.includes('确认中'), '联系页必须明确标注渠道未启用');
@@ -218,4 +218,69 @@ test('页面文本中不出现真实用户数据或密钥样式的字符串', ()
   assert.ok(!/\bgh[pousr]_[A-Za-z0-9]{20,}/.test(all));
   assert.ok(!/\bsk-[A-Za-z0-9]{20,}/.test(all));
   assert.ok(!/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(all));
+
+
+test('R1.1 隐私整改：A/B/C 同意、payload 最小化、Hevy 双路径与状态披露', () => {
+  const privacy = read('privacy/index.html');
+  const terms = read('terms/index.html');
+  const practices = read('data-practices/index.html');
+  const homepage = read('index.html');
+  const contact = read('contact/index.html');
+  for (const html of [privacy, terms, practices, homepage, contact]) {
+    assert.match(html, /v1\.0-draft/);
+    assert.match(html, /草稿/);
+    assert.match(html, /尚未生效/);
+  }
+  // A/B/C 独立授权与默认关闭、B 依赖 A、撤回联动
+  assert.match(privacy, /A\. 一般训练数据用于 AI 周复盘/);
+  assert.match(privacy, /B\. 敏感身体\/健康信息用于 AI 周复盘/);
+  assert.match(privacy, /C\. 餐食图片 AI 识别/);
+  assert.match(privacy, /默认.*关闭/);
+  assert.match(privacy, /撤回 A 同时作废 B/);
+  assert.match(privacy, /重开 A 不恢复 B/);
+  // 最小化：A-only 不含敏感字段/自由文本；A+B 不发 Markdown 原文/病史原文
+  assert.match(privacy, /不发送 profile\/目标 Markdown 原文、诊断\/病史原文、课表原文、复盘自由文本或 AGENTS 全文/);
+  assert.match(privacy, /结构化恢复字段/);
+  assert.match(practices, /A-only 最小白名单/);
+  assert.match(practices, /不发送 profile\/目标 Markdown 原文/);
+  assert.match(practices, /AGENTS 全文/);
+  // 授权文件、双层门禁、断网待确认、Web 端不能管理
+  assert.match(privacy, /privacy\/ai_consent\.json/);
+  assert.match(privacy, /策略版本、修订号与 UTC 时间戳/);
+  assert.match(privacy, /workflow 与脚本双层门禁|workflow 与脚本双层 fail closed/);
+  assert.match(privacy, /断网.*待确认/);
+  assert.match(practices, /Web 端不收集百炼 Key、不提供授权管理/);
+  assert.match(privacy, /Web 端不收集百炼 Key、不提供授权管理/);
+  // 图片逐次确认
+  assert.match(privacy, /每次发送前展示预览并逐次确认/);
+  assert.match(privacy, /取消.*不会上传或自动重发/);
+  // Hevy 双路径独立/清除范围/状态口径
+  assert.match(privacy, /AndroidKeyStore/);
+  assert.match(privacy, /GitHub Actions Secrets/);
+  assert.match(privacy, /不承诺.*Actions 停止|不承诺远端 Actions 停止/);
+  assert.match(practices, /AndroidKeyStore/);
+  assert.match(practices, /不等于已连接或已成功同步/);
+  assert.match(homepage, /不等于已连接或已成功同步/);
+  assert.match(terms, /两条独立路径分别披露/);
+  // 小米与 Health Connect 状态未夸大
+  assert.match(privacy, /小米运动健康数据服务（申请 \/ 开发中，未接入）/);
+  assert.match(privacy, /Health Connect 系统权限仅授权本地诊断读取/);
+  // 旧的不实说法不再出现
+  assert.doesNotMatch(privacy, /尚未在 App 内实现独立于系统权限弹窗的敏感个人信息单独同意流程/);
+  assert.doesNotMatch(privacy, /Alibaba|含身体基线 \/ 目标文档文本/);
+});
+
+
+test('Web 客户端不提供 AI 授权管理，明确提示在 Android App 完成授权', () => {
+  const settings = read('pages/settings.js');
+  const record = read('pages/record.js');
+  const homepage = read('index.html');
+  assert.match(settings, /AI 数据使用与授权（仅在 Android App 管理）/);
+  assert.match(settings, /Web 端不收集百炼 Key、不提供授权管理、不会静默启用 AI/);
+  assert.match(record, /Web 端不提供授权管理、不收集百炼 Key、不会静默启用 AI/);
+  assert.match(record, /规则版复盘/);
+  assert.match(homepage, /默认关闭/);
+  assert.match(homepage, /Web 端不收集百炼 Key、不提供授权管理，也不会静默启用 AI/);
+  assert.match(homepage, /在 Android App 设置页单独授权/);
+});
 });

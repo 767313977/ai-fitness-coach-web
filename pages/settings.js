@@ -27,7 +27,7 @@ export function renderSettings(ctx) {
       ),
       exportCard(ctx),
     ));
-    grid.append(h('div', { class: 'stack' }, aboutCard()));
+    grid.append(h('div', { class: 'stack' }, aiConsentCard(), aboutCard()));
     wrap.append(grid);
     return wrap;
   }
@@ -121,6 +121,7 @@ export function renderSettings(ctx) {
     } }, '进入演示模式'),
   ));
 
+  right.append(aiConsentCard());
   right.append(aboutCard());
 
   wrap.append(h('div', { class: 'grid-2' }, left, right));
@@ -275,6 +276,17 @@ function exportCard(ctx) {
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       toast('已导出');
     } }, '下载 JSON'),
+  );
+}
+
+function aiConsentCard() {
+  return h('section', { class: 'card' },
+    h('div', { class: 'card-title' }, 'AI 数据使用与授权（仅在 Android App 管理）'),
+    h('div', { class: 'hint' },
+      'AI 外发默认全部关闭。A（一般训练数据周复盘）、B（敏感身体/健康信息，单独同意且必须依赖 A，撤回 A 同时作废 B）、'
+      + 'C（餐食图片识别，每次发送前预览并确认）需在 Android App 设置页独立开启与撤回；断网撤回会显示“远端待确认”，不宣称已生效。'
+      + 'Web 端不收集百炼 Key、不提供授权管理、不会静默启用 AI；未授权/撤回后仍可生成规则版周复盘。'
+      + 'Hevy 凭据分 GitHub Actions Secrets 与测试版 App 本地加密两条独立路径，Web 不收集 Hevy Key。'),
   );
 }
 
