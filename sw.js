@@ -13,6 +13,12 @@ const ILLUSTRATION_INDEX = './data/illustrations/index.json';
 const SHELL = [
   './',
   './index.html',
+  './app.html',
+  './privacy/',
+  './terms/',
+  './data-practices/',
+  './contact/',
+  './site.css',
   './style.css',
   './app.js',
   './manifest.webmanifest',

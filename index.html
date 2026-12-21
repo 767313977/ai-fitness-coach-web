@@ -3,20 +3,228 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050607" />
-  <meta name="description" content="AI 私人教练 · Web 版（数据存在你自己的 GitHub 私有仓库）" />
+  <title>AI Fitness Coach · AI 智能健身教练</title>
+  <meta name="description" content="AI Fitness Coach（AI 智能健身教练）：记录训练、饮食、身体指标与恢复状态，连接你自己的 GitHub 私有仓库。个人健身管理辅助工具，不用于医疗诊断或治疗。" />
+  <link rel="canonical" href="https://767313977.github.io/ai-fitness-coach-web/" />
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'" />
-  <title>AI 私人教练</title>
-  <link rel="manifest" href="manifest.webmanifest" />
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icons/icon.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-  <div id="app" class="app"></div>
-  <div id="toast" class="toast" hidden></div>
-  <noscript>需要开启 JavaScript 才能使用。</noscript>
-  <script type="module" src="app.js"></script>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="AI Fitness Coach 首页">
+        <img class="brand-mark" src="icons/icon.svg" width="34" height="34" alt="" />
+        <span class="brand-name">AI Fitness Coach</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./" aria-current="page">首页</a>
+        <a href="data-practices/">健康数据</a>
+        <a href="privacy/">隐私政策</a>
+        <a href="terms/">用户协议</a>
+        <a href="contact/">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">AI 智能健身教练</p>
+        <h1 id="hero-title">把训练、饮食与恢复，放进同一份属于你的记录。</h1>
+        <p class="lead">AI Fitness Coach 是一款个人健身训练与健康管理辅助工具：记录课表与力量训练，跟踪身体指标和饮食，结合睡眠感受与恢复信号，给出可核对的训练建议。数据保存在你自己的 GitHub 私有仓库里，本项目没有自建后端服务器。</p>
+        <div class="actions">
+          <a class="btn primary" href="app.html">打开 Web 版（演示可用）</a>
+          <a class="btn" href="data-practices/">查看数据处理说明</a>
+        </div>
+        <p class="fine">当前为个人测试与公开预览阶段：未上架应用商店，暂不提供安装包下载；法律文件为审核中草稿，尚未生效。</p>
+      </section>
+
+      <section class="section" aria-labelledby="positioning">
+        <div class="section-head">
+          <h2 id="positioning">产品定位</h2>
+          <p>面向个人健身、运动表现与一般健康管理：帮助你把训练、营养、身体变化和恢复放在一起看，而不是替代医生、临床营养师或专业教练。</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>训练计划与记录</h3>
+            <p>周课表、逐组重量 / 次数 / RPE、动作库与训练历史趋势。按确定性规则给出下次重量建议，并支持每周复盘。</p>
+          </article>
+          <article class="card">
+            <h3>身体与饮食追踪</h3>
+            <p>记录体重、腰围、体脂率、骨骼肌，以及每日热量、蛋白质、碳水和脂肪。可选截图识图辅助抄录数字，结果需用户确认后才会提交。</p>
+          </article>
+          <article class="card">
+            <h3>睡眠与恢复辅助</h3>
+            <p>每日打卡记录睡眠感受、精力和膝痛评分。Android Health Connect 提供只读诊断页，用于核对手表数据是否可用。</p>
+          </article>
+          <article class="card">
+            <h3>Hevy 数据连接</h3>
+            <p>支持 Hevy 官方 API 自动同步与 CSV 分享导入两种模式；同一时间只用一种，避免重复写入。Webhook 尚未实现。</p>
+          </article>
+          <article class="card">
+            <h3>个性化训练建议</h3>
+            <p>基于渐进超负荷规则生成建议；可选的 AI 周复盘会标注“AI 生成，待确认”，课表提案必须通过校验并由用户采纳。</p>
+          </article>
+          <article class="card">
+            <h3>数据由你掌控</h3>
+            <p>不设平台账号，记录保存在你自己的 GitHub 私有仓库。App 可导出 CSV，Web 设置页可导出 JSON，随时可以自行备份或删除。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="data-status">
+        <div class="section-head">
+          <h2 id="data-status">数据连接与功能状态</h2>
+          <p>以下状态按当前代码与配置核实，严格区分“已实现”“申请 / 开发中”和“未实现”。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>AI Fitness Coach 当前连接状态（更新于 2026-12-21）</caption>
+            <thead>
+              <tr>
+                <th scope="col">连接 / 功能</th>
+                <th scope="col">当前状态</th>
+                <th scope="col">说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hevy 官方 API 同步</th>
+                <td><span class="status ok">已实现并启用</span></td>
+                <td>通过你的 GitHub 私有仓库 Actions 每日定时或手动触发同步；API Key 只保存在仓库 Actions Secrets，不经过网页中转。</td>
+              </tr>
+              <tr>
+                <th scope="row">Hevy CSV 导入</th>
+                <td><span class="status ok">已实现</span></td>
+                <td>CSV 模式下通过分享或上传 CSV 到私有仓库后由 Actions 导入。当前项目配置为 API 模式时，该入口自动停用。</td>
+              </tr>
+              <tr>
+                <th scope="row">Hevy Webhook</th>
+                <td><span class="status off">未实现</span></td>
+                <td>当前版本不接收 Hevy 推送事件。</td>
+              </tr>
+              <tr>
+                <th scope="row">小米运动健康数据服务</th>
+                <td><span class="status warn">申请 / 开发中，未接入</span></td>
+                <td>尚未集成小米健康数据 SDK，也未获得服务审批；当前版本不会通过该接口读取数据。</td>
+              </tr>
+              <tr>
+                <th scope="row">小米运动健康导出 CSV 导入</th>
+                <td><span class="status ok">已实现（桌面脚本）</span></td>
+                <td>由用户手动导出 CSV 后在电脑上运行本地脚本导入；原始导出文件不进入仓库。</td>
+              </tr>
+              <tr>
+                <th scope="row">Health Connect 只读诊断</th>
+                <td><span class="status warn">已实现（仅诊断）</span></td>
+                <td>经系统授权读取最近 7 天步数、睡眠、心率、静息心率和运动记录，仅在 App 诊断页查看或导出类型统计，不写入仓库，也不参与自动同步。</td>
+              </tr>
+              <tr>
+                <th scope="row">Health Connect 自动同步</th>
+                <td><span class="status off">未实现</span></td>
+                <td>尚未上线自动同步到训练 / 睡眠数据文件的功能。</td>
+              </tr>
+              <tr>
+                <th scope="row">AI 识图与周复盘分析</th>
+                <td><span class="status ok">已实现（可选）</span></td>
+                <td>调用阿里云百炼（DashScope）。App 识图需要用户自备并填写 API Key；周复盘由仓库 Actions 调用。未配置 Key 或关闭 AI 模式时不发出请求。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine" style="margin-top:.85rem">完整的数据类别、存储位置与第三方清单见 <a href="data-practices/">健康数据与第三方服务说明</a>。</p>
+      </section>
+
+      <section class="section" aria-labelledby="how-data-works">
+        <div class="section-head">
+          <h2 id="how-data-works">数据存在哪里</h2>
+          <p>官网本身是纯静态页面，不收集任何健康数据，不设置表单，也不加载分析、广告或会话录屏脚本。</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>你的 GitHub 私有仓库</h3>
+            <p>训练、饮食、打卡、身体指标、课表和复盘保存在你自己的私有仓库。App 与 Web 版通过你提供的 Fine-grained PAT 直连 GitHub API；工作流在仓库内处理并提交数据。</p>
+          </article>
+          <article class="card">
+            <h3>你的设备与浏览器</h3>
+            <p>App 使用系统安全存储保存 PAT 与可选 API Key，本地缓存与待提交队列存放在加密存储中；Web 版默认只在本次会话保存 PAT，勾选“记住我”才会写入浏览器本地存储。</p>
+          </article>
+          <article class="card">
+            <h3>可选第三方服务</h3>
+            <p>只有你主动启用时才会向阿里云百炼发送饮食截图或周复盘所需的最小字段；Hevy 同步在 GitHub Actions 中调用 Hevy API。GitHub Pages 只托管公开静态文件，不承载用户健康数据。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="not-medical">
+        <div class="section-head">
+          <h2 id="not-medical">非医疗声明</h2>
+        </div>
+        <div class="callout warn">
+          <p><strong>AI Fitness Coach 不是医疗器械，也不提供医疗诊断、治疗、康复处方、疾病预防或临床决策服务。</strong>产品中的训练建议、饮食记录和 AI 生成内容仅供个人健身与一般健康管理参考。如有伤病、疼痛、心血管疾病、用药或孕产等情况，请先咨询医生或其他合格专业人士；训练中出现胸痛、头晕、明显疼痛等异常请立即停止并寻求专业帮助。</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="legal-preview">
+        <div class="section-head">
+          <h2 id="legal-preview">法律文件（公开预览草稿）</h2>
+          <p>运营主体、联系邮箱、数据保留期限与争议解决条款尚待确认。以下页面当前为审核中的公开预览版，<strong>尚未生效</strong>，不应作为已完成的合规申请材料提交给第三方平台。</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3><a href="privacy/">隐私政策（草稿 v0.9-draft）</a></h3>
+            <p>说明处理的信息类别、敏感个人信息专项说明、GitHub / Hevy / 小米运动健康 / 阿里云百炼相关数据流，以及用户权利与权限管理。</p>
+            <p class="meta">审核中 · 尚未生效</p>
+          </article>
+          <article class="card">
+            <h3><a href="terms/">用户服务协议（草稿 v0.9-draft）</a></h3>
+            <p>说明服务内容与边界、训练与饮食风险提示、AI 建议性质、第三方依赖、责任限制与协议变更。</p>
+            <p class="meta">审核中 · 尚未生效</p>
+          </article>
+          <article class="card">
+            <h3><a href="data-practices/">健康数据与第三方服务说明</a></h3>
+            <p>逐项对照代码说明数据分类、流向、存储位置、第三方服务与 Hevy / 小米运动健康真实接入状态。</p>
+            <p class="meta">技术说明 · 随代码更新</p>
+          </article>
+          <article class="card">
+            <h3><a href="contact/">联系与隐私请求渠道</a></h3>
+            <p>真实联系渠道与个人信息权利请求入口正在确认中，页面不会展示虚构邮箱、电话或地址。</p>
+            <p class="meta">渠道确认中 · 暂未启用</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scope-note">
+        <div class="section-head">
+          <h2 id="scope-note">项目性质说明</h2>
+          <p>AI Fitness Coach 当前是个人开发与测试项目，由个人开发者在 GitHub 上维护。个人开发者身份不等同于企业资质、应用商店上架许可或小米健康数据服务审批通过；本项目未声明任何医疗器械注册、认证或临床用途。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text)">AI Fitness Coach</strong>
+          <p style="margin-top:.4rem">AI 智能健身教练 · 个人健身、运动表现与一般健康管理辅助工具。本站为纯静态页面，托管于 GitHub Pages，不收集访问者健康数据。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="./">首页</a>
+          <a href="privacy/">隐私政策</a>
+          <a href="terms/">用户服务协议</a>
+          <a href="data-practices/">健康数据处理说明</a>
+          <a href="contact/">联系与隐私请求</a>
+          <a href="app.html">Web 版客户端</a>
+        </nav>
+      </div>
+      <p class="footer-note">© 2026 AI Fitness Coach · 运营主体信息待确认 · 隐私政策与用户协议为审核中草稿（v0.9-draft），尚未生效。</p>
+    </div>
+  </footer>
 </body>
 </html>

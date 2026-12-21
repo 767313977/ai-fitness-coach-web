@@ -54,12 +54,26 @@ test('SHELL 自动覆盖 app.js 的全部本地模块依赖', () => {
 test('SHELL 包含静态入口资源', () => {
   for (const file of [
     './index.html',
+    './app.html',
     './style.css',
+    './site.css',
     './manifest.webmanifest',
     './data/exercises.json',
   ]) {
     assert.ok(shellEntries.has(file), `${file} 应在 SHELL 预缓存列表里`);
   }
+});
+
+test('SHELL 预缓存公开法律页面（不含任何用户数据）', () => {
+  for (const file of [
+    './privacy/',
+    './terms/',
+    './data-practices/',
+    './contact/',
+  ]) {
+    assert.ok(shellEntries.has(file), `${file} 应在 SHELL 预缓存列表里`);
+  }
+  assert.ok(!/data\/daily\.csv|data\/strength\.csv|data\/diet\.csv|data\/checkin\.csv|data\/body\.csv/.test(sw));
 });
 
 test('activate 只清理本项目旧缓存', () => {
