@@ -84,7 +84,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <caption>AI Fitness Coach 当前连接状态（更新于 2026-12-21）</caption>
+            <caption>AI Fitness Coach 当前连接状态（更新于 2026-12-22）</caption>
             <thead>
               <tr>
                 <th scope="col">连接 / 功能</th>
@@ -131,7 +131,7 @@
               <tr>
                 <th scope="row">AI 识图与周复盘分析</th>
                 <td><span class="status ok">已实现（可选，默认关闭）</span></td>
-                <td>调用阿里云百炼（DashScope）。需先在 Android App 设置页单独授权：A 一般训练数据周复盘（默认关闭）、B 敏感健康信息（单独同意，依赖 A）、C 餐食图片识别（每次发送前预览确认）；撤回与断网待确认见隐私政策。周复盘由仓库 Actions 双层门禁调用，未授权/撤回/版本未知时保留规则版复盘。Web 端不收集百炼 Key、不提供授权管理，也不会静默启用 AI。<strong>部署状态：</strong>R1.2 授权门禁目前仅在本地试点分支与官网草稿中准备，尚未确认合并启用到现行生产工作流；在证明生产已启用门禁前，不承诺手机撤回会停止远端 AI 外发（详见隐私政策第 11 节）。</td>
+                <td>调用阿里云百炼（DashScope）。需先在 Android App 设置页单独授权：A 一般训练数据周复盘（默认关闭）、B 敏感健康信息（单独同意，依赖 A）、C 餐食图片识别（每次发送前预览确认）；撤回与断网待确认见隐私政策。周复盘由仓库 Actions 双层门禁调用，未授权/撤回/版本未知时保留规则版复盘。Web 端不收集百炼 Key、不提供授权管理，也不会静默启用 AI。<strong>部署状态（2026-12-22）：</strong>现行生产默认分支已保留“旧版 AI 外发暂停”保护（暂停期间周复盘仅输出规则版）并合并 R3.0 授权门禁；真实 AI 外发默认关闭（仓库未显式设置变量 <code>AI_EXTERNAL_EGRESS_ENABLED=true</code> 时不会调用）。授权门禁已在专用私有隔离测试仓库中，以合成数据、模拟供应商和假凭据经真实 GitHub Actions 验证；生产环境的真实 AI 调用层级尚未执行。手机撤回、修订变化、旧运行重跑或快照不一致均 fail closed 并保留规则版复盘（详见隐私政策第 11 节）。</td>
               </tr>
             </tbody>
           </table>

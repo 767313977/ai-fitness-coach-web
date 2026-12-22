@@ -271,36 +271,53 @@ test('R1.1 隐私整改：A/B/C 同意、payload 最小化、Hevy 双路径与�
 });
 
 
-test('R1.2 部署状态披露：本地试点/草稿分支与现行生产工作流区别，不承诺手机撤回自动停止远端', () => {
+test('R3.0 部署状态披露：生产保留旧AI暂停、已合并授权门禁、默认关闭与隔离验证，不宣称生产真实调用', () => {
   const privacy = read('privacy/index.html');
   const practices = read('data-practices/index.html');
   const settings = read('pages/settings.js');
-  // 明确本地试点/草稿与现行生产工作流的区别，且未宣称生产已启用门禁
-  assert.match(privacy, /部署与生效状态（R1\.2 草稿，未承诺生产启用）/);
-  assert.match(privacy, /本地试点分支与官网草稿/);
-  assert.match(privacy, /现行生产工作流可能仍是旧版本/);
-  assert.match(privacy, /现阶段不能承诺“在手机 App 撤回授权即可停止远端 AI 外发”/);
-  assert.match(privacy, /官网公开草稿页面也不构成生产部署证明/);
-  assert.match(privacy, /按受信仓库 ID、账号与授权分支/);
+  const homepage = read('index.html');
+  const terms = read('terms/index.html');
+  // 隐私政策：暂停保护、默认关闭、快照与在线读取、隔离验证、未执行生产真实调用
+  assert.match(privacy, /部署与生效状态（R3\.0 草稿/);
+  assert.match(privacy, /旧版 AI 外发暂停/);
+  assert.match(privacy, /真实 AI 外发默认关闭/);
+  assert.match(privacy, /AI_EXTERNAL_EGRESS_ENABLED/);
+  assert.match(privacy, /GITHUB_RUN_ATTEMPT=1/);
+  assert.match(privacy, /首次运行快照绑定/);
   assert.match(privacy, /在线读取最新/);
   assert.match(privacy, /不使用事件 SHA、旧工作检出文件、缓存或历史重跑记录/);
-  assert.match(privacy, /读取失败、身份异常、修订变化、拒绝、过期或缺字段都会停止本轮外发/);
+  assert.match(privacy, /不自动重放旧授权/);
+  assert.match(privacy, /隔离测试仓库/);
+  assert.match(privacy, /合成数据、模拟供应商和假凭据/);
+  assert.match(privacy, /生产环境的真实 AI 调用层级尚未执行/);
+  assert.match(privacy, /官网公开草稿页面不构成生产运行证明/);
   assert.match(privacy, /已在途请求不保证召回/);
   assert.match(privacy, /回执不一致或修订冲突时显示“远端待确认”/);
-  assert.match(privacy, /不自动重放旧授权/);
   assert.match(privacy, /按账号\/仓库\/分支\/用途\/策略版本隔离/);
-  assert.match(privacy, /旧无归属记录不跨账号迁移/);
-  assert.match(practices, /部署与生效状态（R1\.2 草稿）/);
-  assert.match(practices, /本地试点分支与官网草稿/);
-  assert.match(practices, /在证明生产已启用门禁之前，不能承诺手机撤回会停止远端 AI 外发/);
+  // 数据处理说明
+  assert.match(practices, /部署与生效状态（R3\.0 草稿/);
+  assert.match(practices, /旧版 AI 外发暂停/);
+  assert.match(practices, /真实 AI 外发默认关闭/);
+  assert.match(practices, /AI_EXTERNAL_EGRESS_ENABLED=true/);
   assert.match(practices, /在线读取最新授权/);
-  assert.match(practices, /官网公开页面仅为草稿预览，不代表生产已部署/);
-  assert.match(settings, /R1\.2 门禁目前仅在本地试点分支\/官网草稿准备/);
-  assert.match(settings, /不能承诺手机撤回会停止远端 AI/);
+  assert.match(practices, /隔离测试仓库/);
+  assert.match(practices, /生产环境的真实 AI 调用层级尚未执行/);
+  assert.match(practices, /官网公开页面仅为草稿预览，不代表生产运行已执行/);
+  // Web 设置页与首页
+  assert.match(settings, /R3\.0 授权门禁已合并/);
+  assert.match(settings, /真实 AI 外发默认关闭/);
+  assert.match(settings, /AI_EXTERNAL_EGRESS_ENABLED=true/);
   assert.match(settings, /已在途请求不保证召回/);
-  const homepage = read('index.html');
-  assert.match(homepage, /R1\.2 授权门禁目前仅在本地试点分支与官网草稿中准备/);
-  assert.match(homepage, /在证明生产已启用门禁前，不承诺手机撤回会停止远端 AI 外发/);
+  assert.match(homepage, /R3\.0 授权门禁/);
+  assert.match(homepage, /旧版 AI 外发暂停/);
+  assert.match(homepage, /AI_EXTERNAL_EGRESS_ENABLED=true/);
+  assert.match(homepage, /生产环境的真实 AI 调用层级尚未执行/);
+  // 用户协议草稿
+  assert.match(terms, /部署状态（R3\.0 草稿/);
+  assert.match(terms, /旧版 AI 外发暂停/);
+  assert.match(terms, /真实 AI 外发默认关闭/);
+  assert.match(terms, /AI_EXTERNAL_EGRESS_ENABLED=true/);
+  assert.match(terms, /生产环境的真实 AI 调用层级尚未执行/);
   // 仍保持草稿/尚未生效，不出现正式生效措辞
   assert.match(privacy, /草稿 · 审核中 · 尚未生效（v1\.0-draft）/);
   assert.doesNotMatch(privacy, /已正式生效|正式版本生效/);

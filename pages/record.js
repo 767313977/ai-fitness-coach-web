@@ -539,7 +539,7 @@ function weeklyPage(ctx) {
 
   wrap.append(h('div', { class: 'card' },
     h('div', { class: 'hint', style: 'margin-bottom:12px' },
-      '会生成 review/week-*.md 的第 1–4 节。仅当 Android App 内已单独开启 A（一般训练数据）授权、仓库启用 AI 模式且工作流门禁通过时，AI 才会写 5.1–5.4 与下周提案；未授权/撤回/版本未知时保留规则版复盘。Web 端不提供授权管理、不收集百炼 Key、不会静默启用 AI；B（敏感健康）需在 App 内单独同意，C 图片识别需在 App 每次发送前确认。周日 21:17 会自动跑一次。'),
+      '会生成 review/week-*.md 的第 1–4 节。仅当 Android App 内已单独开启 A（一般训练数据）授权、仓库启用 AI 模式、显式开启仓库变量 AI_EXTERNAL_EGRESS_ENABLED=true 且工作流门禁通过时，AI 才会写 5.1–5.4 与下周提案；未授权/撤回/版本未知时保留规则版复盘。Web 端不提供授权管理、不收集百炼 Key、不会静默启用 AI；B（敏感健康）需在 App 内单独同意，C 图片识别需在 App 每次发送前确认。周日 21:17 会自动跑一次。'),
     status,
     note,
     after,
