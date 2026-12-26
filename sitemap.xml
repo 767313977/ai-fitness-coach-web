@@ -1,23 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://767313977.github.io/ai-fitness-coach-web/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://767313977.github.io/ai-fitness-coach-web/privacy/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://767313977.github.io/ai-fitness-coach-web/terms/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://767313977.github.io/ai-fitness-coach-web/data-practices/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://767313977.github.io/ai-fitness-coach-web/contact/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
+  <url><loc>https://767313977.github.io/ai-fitness-coach-web/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://767313977.github.io/ai-fitness-coach-web/privacy/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://767313977.github.io/ai-fitness-coach-web/terms/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://767313977.github.io/ai-fitness-coach-web/data-practices/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://767313977.github.io/ai-fitness-coach-web/contact/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
