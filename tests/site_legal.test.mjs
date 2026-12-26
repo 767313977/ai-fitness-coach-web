@@ -66,7 +66,7 @@ test('integration status is not overstated',()=>{
   assert.match(html,/Hevy/);
  }
  assert.match(home,/真实连接待验证/);
- assert.match(home,/生产环境真实 AI 外发当前未启用/);
+ assert.match(home,/生产真实 AI 外发当前未启用/);
  assert.match(data,/可选 AI 功能生产外发默认关闭/);
 });
 test('static public pages do not load scripts, trackers or external assets',()=>{
