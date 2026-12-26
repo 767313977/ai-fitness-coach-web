@@ -1,20 +1,34 @@
-# AI Fitness Coach · 公开静态站点
+# AI Fitness Coach · 官方网站
 
-这是私有仓库 `ai-fitness-coach` 里 `web/` 目录的公开静态镜像，只包含官网页面、Web 客户端前端代码与静态素材，**不含任何真实健康数据、CSV、备份、日志或密钥**。
+AI Fitness Coach（AI 智能健身教练）由**西安婉媛汇商贸有限公司**运营。本仓库是 GitHub Pages 公共静态网站，包含产品介绍、隐私政策、用户服务协议、健康数据处理说明及联系页面。
 
-## 线上地址
+## 官方页面
 
 - 官网首页：<https://767313977.github.io/ai-fitness-coach-web/>
-- 隐私政策（公开预览草稿 v1.0-draft，**尚未生效**）：<https://767313977.github.io/ai-fitness-coach-web/privacy/>
-- 用户服务协议（公开预览草稿 v1.0-draft，**尚未生效**）：<https://767313977.github.io/ai-fitness-coach-web/terms/>
-- 健康数据与第三方服务说明：<https://767313977.github.io/ai-fitness-coach-web/data-practices/>
-- 联系与隐私请求渠道（确认中，暂未启用）：<https://767313977.github.io/ai-fitness-coach-web/contact/>
-- Web 客户端（PWA 入口）：<https://767313977.github.io/ai-fitness-coach-web/app.html>（可加 `?demo=1` 进入演示模式）
+- 隐私政策：<https://767313977.github.io/ai-fitness-coach-web/privacy/>
+- 用户服务协议：<https://767313977.github.io/ai-fitness-coach-web/terms/>
+- 健康数据处理说明：<https://767313977.github.io/ai-fitness-coach-web/data-practices/>
+- 联系我们：<https://767313977.github.io/ai-fitness-coach-web/contact/>
+- Web 客户端：<https://767313977.github.io/ai-fitness-coach-web/app.html>
 
-## 说明
+## 运营主体与联系
 
-- 官网页面为纯静态 HTML/CSS，无脚本、无追踪、无外部字体；
-- 演示模式是**虚构人物**（70 kg / 172 cm / 28 岁 / 右肩旧伤），不是账号主人；
-- Web 客户端打开后是登录页，需要 Fine-grained PAT（`Contents: Read and write` + `Actions: Read and write`，只授权私有数据仓库）才能读取真实数据；数据在浏览器和 `api.github.com` 之间直连；
-- 法律文本当前为审核中草稿（v1.0-draft，2026-12-22 更新 R3.0 部署状态：生产默认分支保留旧版 AI 外发暂停保护、已合并授权门禁、真实 AI 外发默认关闭、隔离测试仓库模拟数据验证通过、生产真实 AI 调用尚未执行），运营主体与联系渠道尚待确认，**不得作为已完成的合规申请材料提交给第三方平台**；
-- 源码以私有仓库为准；更新方式：把 `web/` 的改动同步到本仓库根目录后推送（`scripts/publish_web.ps1`）。
+- 运营主体：西安婉媛汇商贸有限公司
+- 联系地址：陕西省西安市高新区锦业路9号绿地中心B座1607室
+- 客服及隐私联系邮箱：767313977@qq.com
+
+## 产品与数据状态
+
+- 训练计划、训练记录、饮食及身体指标：由用户在应用中记录和管理。
+- Hevy：包含官方 API 只读同步实现及 CSV 兼容能力；真实账号连接与同步成功以应用内验证结果为准。
+- Android Health Connect：当前为本地只读诊断，不代表自动云同步。
+- 小米运动健康：官方数据服务申请/开发中，尚未接入；未获批并完成验收前不读取该官方接口数据。
+- AI 模型服务：生产环境真实 AI 外发默认关闭；可选功能须按应用内授权及配置门禁执行。
+- 网站本身为静态介绍站，不提供健康数据上传表单或用户健康档案。
+
+## 开发与发布
+
+- 静态页面使用原生 HTML/CSS，无第三方分析、广告或会话录屏脚本。
+- 运行测试：`npm test`
+- GitHub Actions 在测试通过后部署 GitHub Pages。
+- 本仓库不应存放用户健康数据、CSV 导出、备份、访问令牌、API Key 或签名密钥。
