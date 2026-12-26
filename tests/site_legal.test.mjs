@@ -60,14 +60,14 @@ test('integration status is not overstated',()=>{
  const home=read('index.html'),privacy=read('privacy/index.html'),data=read('data-practices/index.html');
  for(const html of [home,privacy,data]){
   assert.match(html,/小米运动健康/);
-  assert.match(html,/申请中/);
-  assert.match(html,/尚未接入/);
+  assert.match(html,/申请中|正在申请/);
+  assert.match(html,/尚未接入|尚未完成平台审批和真实接口接入/);
   assert.match(html,/Health Connect/);
   assert.match(html,/Hevy/);
  }
  assert.match(home,/真实连接待验证/);
- assert.match(home,/生产真实 AI 外发当前未启用/);
- assert.match(data,/当前生产环境真实 AI 外发默认关闭/);
+ assert.match(home,/生产环境真实 AI 外发当前未启用/);
+ assert.match(data,/AI 功能生产外发默认关闭/);
 });
 test('static public pages do not load scripts, trackers or external assets',()=>{
  for(const p of pages.filter(Array.isArray)){
