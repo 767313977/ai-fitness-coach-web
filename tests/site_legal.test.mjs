@@ -67,7 +67,7 @@ test('integration status is not overstated',()=>{
  }
  assert.match(home,/真实连接待验证/);
  assert.match(home,/生产环境真实 AI 外发当前未启用/);
- assert.match(data,/AI 功能生产外发默认关闭/);
+ assert.match(data,/可选 AI 功能生产外发默认关闭/);
 });
 test('static public pages do not load scripts, trackers or external assets',()=>{
  for(const p of pages.filter(Array.isArray)){
